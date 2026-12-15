@@ -4,10 +4,17 @@ import time
 import joblib
 import numpy as np
 import pandas as pd
+import sklearn.compose._column_transformer as _ct
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
+
+# Compatibility shim for scikit-learn < 1.7 pickles loaded on newer sklearn
+if not hasattr(_ct, "_RemainderColsList"):
+    class _RemainderColsList(list):
+        pass
+    _ct._RemainderColsList = _RemainderColsList
 
 BUNDLE_PATH = os.environ.get("MODEL_BUNDLE_PATH", "pdm_bundle.pkl")
 DEFAULT_FEATURES = [
