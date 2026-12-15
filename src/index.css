@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+:root {
+  --bg-main: #0B1120;
+  --bg-sidebar: #111827;
+  --bg-card: #172033;
+  --bg-secondary: #1E293B;
+  --border-subtle: #263449;
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+
+  --accent-cyan: #22D3EE;
+  --accent-blue: #3B82F6;
+  --accent-green: #10B981;
+  --accent-amber: #F59E0B;
+  --accent-red: #EF4444;
+
+  --background: #0B1120;
+  --foreground: #F8FAFC;
+  --card: #172033;
+  --card-foreground: #F8FAFC;
+  --popover: #111827;
+  --popover-foreground: #F8FAFC;
+  --primary: #22D3EE;
+  --primary-foreground: #0B1120;
+  --secondary: #1E293B;
+  --secondary-foreground: #F8FAFC;
+  --muted: #1E293B;
+  --muted-foreground: #94A3B8;
+  --accent: #1E293B;
+  --accent-foreground: #F8FAFC;
+  --destructive: #EF4444;
+  --destructive-foreground: #F8FAFC;
+  --border: #263449;
+  --input: #263449;
+  --ring: #22D3EE;
+  --radius: 0.5rem;
+
+  /* Industrial Chart Palette */
+  --chart-1: #3B82F6; /* Blue */
+  --chart-2: #22D3EE; /* Cyan */
+  --chart-3: #F59E0B; /* Amber */
+  --chart-4: #10B981; /* Emerald */
+  --chart-5: #EF4444; /* Red */
+}
+
+@layer base {
+  * {
+    border-color: var(--border-subtle);
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+}
+
+/* Custom subtle industrial scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0B1120;
+}
+::-webkit-scrollbar-thumb {
+  background: #263449;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
